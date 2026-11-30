@@ -2,13 +2,34 @@
 
 **Advertised capabilities. Verified behavior.**
 
-Wallets advertise security features, but developers need to know which ones work.
+QoreLens is an open-source, browser-based post-quantum wallet verification lab built for QoreChain's Diana testnet.
 
-QoreLens checks whether a crypto wallet's security claims are true, and labels every result by how strong the proof is.
+Instead of accepting wallet security claims at face value, QoreLens independently verifies a fixed-message ML-DSA-87 signature against a chain-read public key, tests five deliberately modified inputs, and examines transaction outcomes using blockchain evidence.
 
-[Live app](https://scapexyz.github.io/qorelens/) · [Demo video](https://youtu.be/ipxIkd2eOw8) · [Repository](https://github.com/ScapeXYZ/qorelens) · [Release v1.0.0][release]
+[Live application](https://scapexyz.github.io/qorelens/) · [Demo video](https://youtu.be/ipxIkd2eOw8) · [Judge walkthrough](JUDGE_TEST.md) · [Frozen release][release]
 
-**Technical clarification:** Only the message signature is independently verified by QoreLens. The transaction is chain-observed.
+## Verification at a glance
+
+| Check                       | Result                              |
+| --------------------------- | ----------------------------------- |
+| Automated tests             | 24/24 passed                        |
+| Deployed application assets | 8/8 SHA-256 matches                 |
+| Fresh LF-checkout rebuild   | 8/8 asset matches                   |
+| Blockchain RPC checks       | 5/5 passed                          |
+| Git history secret scan     | No leaks detected across 12 commits |
+| npm dependency audit        | 0 reported vulnerabilities          |
+
+Results from the fresh public-repository audit of commit `cf2f46e`, conducted on 30 November 2026 (WAT). See the [final audit record](evidence/final-audit-20261201.md) for scope and limitations.
+
+**Evidence boundary:** Only the message signature is independently verified by QoreLens. The hybrid transaction is CHAIN-OBSERVED, not independently cryptographically verified.
+
+## Try QoreLens in five minutes
+
+No wallet, installation or testnet funds are required for the initial evaluation. Open the live application, run the verifier self-test, read the deployed probe and import the recorded demo report.
+
+Follow the [wallet-free instructions](#without-a-wallet-about-five-minutes).
+
+## In plain English
 
 A crypto wallet tells you what it can do. QoreLens is a free web page that checks one of those claims by asking the wallet to sign a harmless test message. Its separate checker confirms that the signature is valid for that message and matches the key registered on the QoreChain test network. It deliberately modifies five test inputs and checks that its verifier rejects each one. The report shows which results QoreLens checked itself, which it observed on the blockchain, and which came from the wallet. QoreLens runs in the browser and uses a test network.
 
@@ -88,11 +109,11 @@ QoreLens reads the signer's registered ML-DSA-87 key from Diana, verifies the fi
 
 ### Report digest and build record
 
-| Field            | What it records                                                                                 |
-| ---------------- | ----------------------------------------------------------------------------------------------- |
-| Integrity digest | SHA-256 over the canonical report contents, excluding the integrity field.                      |
-| Authorship       | The digest alone cannot establish who produced the report or whether its observations are true. |
-| Build block      | Provenance for the producing build. The in-page check compares the assets with the manifest.    |
+| Field            | What it records                                                                                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Integrity digest | SHA-256 over the canonical report contents, excluding the integrity field.                                                 |
+| Authorship       | The digest alone cannot establish who produced the report or whether its observations are true.                            |
+| Build block      | Build metadata recorded by the producing page. Asset matching does not independently establish authorship or authenticity. |
 
 ## Quantum Pass requirements and evidence
 
@@ -118,6 +139,7 @@ The wallet-free route uses Pages. For developers, see the [developer commands](d
 The Advertised column is sparse because many rows display runtime evidence only. Best viewed at desktop widths (1024 px or more). On narrower screens the matrix scrolls horizontally and the Verdict column may need scrolling.
 
 - Testnet only. The recorded behavior is tied to QoreX v0.4.3.
+- Provider announcement and mismatch checks are not cryptographic authentication of the installed wallet extension.
 - The native and EVM addresses in Session A are `DISTINCT_BY_DERIVATION`.
   The native lane did not expose a chain query in that session.
 - `signArbitrary` did not return a PQ public key. Verification used the

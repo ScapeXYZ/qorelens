@@ -1100,3 +1100,15 @@ The MPL-2.0 files of uniffi are used unmodified; their source is available at ht
 ## Distribution note
 
 The site remains frozen. A redeploy with additional notice files would replace the frozen distribution and a new build would change its fingerprint. This repository records full license texts and attribution. That alone does not establish that redistribution obligations are met for the deployed JavaScript, fonts or vectors. See the [notice analysis](evidence/distribution-notice-analysis.md).
+
+## Frozen deployment notice limitations
+
+The repository preserves third-party license and attribution information for the submitted application.
+
+The frozen browser bundles retain some upstream license headers, but not every required upstream notice is embedded in the distributed assets. The bundled font metadata also does not contain the complete license text.
+
+Repository-level notices improve attribution transparency but do not establish complete distribution-license compliance.
+
+The frozen v1.0.0 deployment has not been rebuilt or replaced during the final documentation audit.
+
+See [distribution notice analysis](evidence/distribution-notice-analysis.md) for the documented limitations.

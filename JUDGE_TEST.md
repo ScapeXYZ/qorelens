@@ -1,8 +1,27 @@
-Steps 1 to 6 need no wallet. For the full run with QoreX, see README: With QoreX.
+# QoreLens — Judge evaluation guide
 
-# QoreLens guided fresh-profile test
+**Estimated evaluation time: five minutes.**
 
-See [With QoreX](README.md#with-qorex-full-run) for the guided-session instructions.
+No wallet, testnet funds, account registration or local installation is required for the initial evaluation.
+
+| Resource           | Link                                                   |
+| ------------------ | ------------------------------------------------------ |
+| Live application   | [Open QoreLens](https://scapexyz.github.io/qorelens/)  |
+| Demonstration      | [Watch the video](https://youtu.be/ipxIkd2eOw8)        |
+| Technical evidence | [Final audit record](evidence/final-audit-20261201.md) |
+| Local reproduction | [Testing instructions](docs/TESTING.md)                |
+
+For the full wallet-connected evaluation, follow [With QoreX](README.md#with-qorex-full-run).
+
+## What success looks like
+
+- The hosted build matches the frozen release fingerprint.
+- The verifier accepts valid fixtures and rejects modified inputs.
+- The deployed probe returns chain-observed registry information when RPC is available.
+- The recorded demo report passes its integrity check.
+- The evidence distinguishes independent signature verification from chain-observed transaction outcomes.
+
+The imported report is historical evidence, not a new wallet session. Its digest does not authenticate its author.
 
 ## Which session does an export describe?
 
